@@ -1,47 +1,70 @@
-# Padline Mobile Repair — Laravel 13 + Filament 3 Website, ERP & AI
+# Padline Mobile Repair
 
-Production-ready public website, Filament ERP, and AI assistants for a Peoria, AZ mobile home repair SME. Manage jobs, inventory, invoices, appointments, knowledge base content, and FAQ-trained chatbot flows from one stack.
+Full-stack business platform for a mobile home repair company — public website, Filament admin ERP, knowledge base, and AI assistants in one Laravel app.
 
-## ✨ Features
+## Features
 
-- 🏠 Premium public marketing site (hero, services, about, contact, journal)
-- 🛠️ Service detail pages for roof coats, soft floors, skirting, leveling, weather seal & park prep
-- 📚 Seeded blog / knowledge base for customers and staff
-- 📩 Contact form that stores leads in the database with flash confirmation
-- 💬 Floating WhatsApp button + public AI chatbot widget
-- 🧾 Filament ERP admin at `/admin` (customers, jobs, inventory, invoices, payments, appointments)
-- 👥 Roles: Admin, Manager, Staff (Spatie Permission + role column)
-- 📊 Reports dashboard with stats and charts
-- ⚙️ Company settings page
-- 🤖 Admin AI Studio: blog generator, descriptions, automation suggestions, troubleshooting
-- 🔐 Demo admin login seeded out of the box
+### Public website
+- Marketing home with hero, services, about, and contact
+- Dedicated service pages for the mobile home repair offer set
+- Blog / journal with seeded posts
+- Knowledge base (common issues, guides, admin notes, troubleshooting)
+- Contact form that saves leads to the database
+- Floating WhatsApp button
+- Public AI chatbot (FAQ-trained; live API when keys are set)
 
-## 🧰 Tech Stack
+### Admin ERP (`/admin`)
+- Customers / clients
+- Jobs / projects / orders
+- Inventory & products
+- Invoices & payments
+- Appointments / scheduling
+- Roles: Admin, Manager, Staff (Spatie Permission)
+- Reports dashboard with stats and charts
+- Company settings
+- AI Studio: content drafts, automation ideas, troubleshooting help
+- Seeded demo data for a complete walkthrough
 
-- Laravel 13
-- Filament 3
-- Livewire + Alpine.js + Tailwind (Filament)
-- MySQL or SQLite (local demo)
-- Spatie Laravel Permission
-- OpenAI / Gemini HTTP integration with FAQ fallback (`App\Services\AiService`)
+### AI
+- Public chatbot widget
+- Admin content generator
+- Automation suggestions panel
+- Troubleshooting assistant
+- OpenAI or Gemini via HTTP — FAQ demo mode when keys are empty
 
-## 🚀 Installation
+## Technology
+
+| Layer | Stack |
+|-------|--------|
+| Backend | Laravel 13, PHP 8.3+ |
+| Admin | Filament 3 |
+| UI | Livewire, Alpine.js, Tailwind CSS |
+| Auth / roles | Spatie Laravel Permission |
+| Database | MySQL or SQLite (local demo) |
+| AI | OpenAI / Gemini REST (`App\Services\AiService`) |
+| Tooling | Composer, Vite, Artisan |
+
+## Getting started
 
 ```bash
 git clone https://github.com/imranbru99/mobile-home-repair.git
 cd mobile-home-repair
 composer install
-copy .env.example .env   # Windows
+cp .env.example .env
 php artisan key:generate
-# Ensure database/database.sqlite exists when using SQLite
+# SQLite demo: create database/database.sqlite if needed
 php artisan migrate --seed
 php artisan serve
 ```
 
-Admin panel: `http://localhost:8000/admin`  
-Public site: `http://localhost:8000`
+| Surface | URL |
+|---------|-----|
+| Public site | http://localhost:8000 |
+| Admin | http://localhost:8000/admin |
 
-Optional AI keys in `.env`:
+**Demo login:** `admin@example.com` / `password`
+
+Optional in `.env`:
 
 ```
 OPENAI_API_KEY=
@@ -50,14 +73,7 @@ GEMINI_API_KEY=
 GEMINI_MODEL=gemini-1.5-flash
 ```
 
-Without keys, chatbot and AI Studio use Padline FAQ / demo generators.
-
-### Demo credentials
-
-- Email: `admin@example.com`
-- Password: `password`
-
-## 🖼️ Screenshots / Visual Dashboard
+## Screenshots
 
 ![Padline hero](https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1800&q=80)
 
@@ -65,13 +81,9 @@ Without keys, chatbot and AI Studio use Padline FAQ / demo generators.
 
 ![Padline ops dashboard mood](https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=80)
 
-## 🌐 Live Demo
+## Live demo
 
-Placeholder — deploy to your preferred host (Forge, Vapor, shared hosting with PHP 8.3+) and update this section with the production URL.
-
-## 🔍 SEO-optimized repo description suggestion
-
-`Padline Mobile Repair — Laravel 13 + Filament 3 mobile home repair website, ERP, inventory, invoicing, scheduling, and AI chatbot for Phoenix West Valley SMEs.`
+Deploy to Forge, Vapor, or any PHP 8.3+ host, then replace this section with your public URL.
 
 ---
 
