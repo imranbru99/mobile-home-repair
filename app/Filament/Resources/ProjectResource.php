@@ -15,7 +15,7 @@ class ProjectResource extends Resource
     protected static ?string $model = Project::class;
     protected static ?string $navigationIcon = 'heroicon-o-wrench-screwdriver';
     protected static ?string $navigationGroup = 'Operations';
-    protected static ?string $navigationLabel = 'Jobs / Tickets';
+    protected static ?string $navigationLabel = 'Jobs / Projects';
     protected static ?int $navigationSort = 1;
 
     public static function form(Form $form): Form
@@ -25,13 +25,15 @@ class ProjectResource extends Resource
             Forms\Components\Select::make('customer_id')->relationship('customer', 'name')->searchable()->required()->preload(),
             Forms\Components\TextInput::make('title')->required()->maxLength(180)->columnSpanFull(),
             Forms\Components\Select::make('service_type')->options([
-                'roof' => 'Roof Repair / Coat',
-                'floor' => 'Soft Floor Repair',
-                'skirt' => 'Skirting Repair',
-                'level' => 'Leveling & Blocks',
-                'seal' => 'Weather Seal',
-                'inspect' => 'Park Inspection Prep'
-            ])->required(),
+                'install' => 'Install',
+                'repair' => 'Repair',
+                'maintenance' => 'Maintenance',
+                'inspection' => 'Inspection',
+                'consulting' => 'Consulting',
+                'recurring' => 'Recurring service',
+                'emergency' => 'Emergency',
+                'other' => 'Other',
+            ])->searchable()->required(),
             Forms\Components\Select::make('status')->options([
                 'quoted' => 'Quoted',
                 'scheduled' => 'Scheduled',
@@ -40,7 +42,15 @@ class ProjectResource extends Resource
                 'invoiced' => 'Invoiced',
                 'cancelled' => 'Cancelled',
             ])->required()->default('quoted'),
-            Forms\Components\TextInput::make('sq_ft')->numeric()->label('Affected area')->suffix('sq ft'),
+            Forms\Components\Select::make('priority')->options([
+                'low' => 'Low',
+                'normal' => 'Normal',
+                'high' => 'High',
+                'urgent' => 'Urgent',
+            ])->default('normal')->required(),
+            Forms\Components\TextInput::make('percent_complete')->numeric()->minValue(0)->maxValue(100)->suffix('%')->default(0),
+            Forms\Components\Select::make('assigned_to')->relationship('assignee', 'name')->searchable()->preload(),
+            Forms\Components\TextInput::make('sq_ft')->numeric()->label('Area')->suffix('sq ft'),
             Forms\Components\TextInput::make('quoted_amount')->numeric()->prefix('$'),
             Forms\Components\TextInput::make('final_amount')->numeric()->prefix('$'),
             Forms\Components\DatePicker::make('start_date'),
@@ -64,13 +74,24 @@ class ProjectResource extends Resource
                 'gray' => 'invoiced',
                 'danger' => 'cancelled',
             ]),
-            Tables\Columns\TextColumn::make('sq_ft')->label('Affected area')->suffix(' sq ft'),
+            Tables\Columns\BadgeColumn::make('priority')->colors([
+                'gray' => 'low',
+                'info' => 'normal',
+                'warning' => 'high',
+                'danger' => 'urgent',
+            ]),
+            Tables\Columns\TextColumn::make('percent_complete')->suffix('%')->sortable(),
+            Tables\Columns\TextColumn::make('assignee.name')->label('Assigned')->toggleable(),
+            Tables\Columns\TextColumn::make('sq_ft')->label('Sq Ft')->suffix(' sf'),
             Tables\Columns\TextColumn::make('quoted_amount')->money('USD'),
             Tables\Columns\TextColumn::make('start_date')->date(),
         ])->filters([
             Tables\Filters\SelectFilter::make('status')->options([
                 'quoted' => 'Quoted', 'scheduled' => 'Scheduled', 'in_progress' => 'In Progress',
                 'completed' => 'Completed', 'invoiced' => 'Invoiced', 'cancelled' => 'Cancelled',
+            ]),
+            Tables\Filters\SelectFilter::make('priority')->options([
+                'low' => 'Low', 'normal' => 'Normal', 'high' => 'High', 'urgent' => 'Urgent',
             ]),
         ])->actions([
             Tables\Actions\EditAction::make(),

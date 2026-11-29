@@ -10,7 +10,7 @@ class Invoice extends Model
 {
     protected $fillable = [
         'invoice_number', 'customer_id', 'project_id', 'issue_date', 'due_date',
-        'subtotal', 'tax', 'total', 'amount_paid', 'status', 'notes',
+        'subtotal', 'tax', 'total', 'amount_paid', 'status', 'payment_terms', 'notes',
     ];
 
     protected function casts(): array
@@ -38,6 +38,11 @@ class Invoice extends Model
     public function payments(): HasMany
     {
         return $this->hasMany(Payment::class);
+    }
+
+    public function items(): HasMany
+    {
+        return $this->hasMany(InvoiceItem::class);
     }
 
     public function balanceDue(): float
